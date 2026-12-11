@@ -1,19 +1,14 @@
-import sys
-
 N = int(input())
+result = 0
 
-for i in range(N):
-    n = i
-    v = i
+for i in range(1, N):
+    sum = i
     
-    while n >= 10:
-        v += n % 10
-        n = n // 10
+    for x in list(str(i)):
+        sum += int(x)
+
+    if sum == N:
+        result = i
+        break
         
-    v += n
-    
-    if v == N:
-        print(i)
-        sys.exit()
-        
-print(0)
+print(result)
